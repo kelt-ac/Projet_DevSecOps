@@ -34,7 +34,7 @@ jobs:
 
       # 2. Construction de l'image
       - name: Build image
-        run: docker build -t ${{ env.IMAGE }} .
+        run: docker build --pull -t "$IMAGE" .
 
       # 3. Rapport complet (ne bloque pas)
       - name: Trivy - rapport
