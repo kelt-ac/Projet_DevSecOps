@@ -6,7 +6,18 @@ COPY src ./src
 RUN mvn -q clean package -DskipTests
 
 # ------------ Étape 2 : runtime ------------
-FROM tomcat:11.0-jdk17
+FROM tomcat:11.0-jre17
+
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+
+RUN groupadd -r app && useradd -r -g app app \
+    && chown -R app:app /usr/local/tomcat
+USER app
+
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD bash -c '</dev/tcp/127.0.0.1/8080' || exit 1
+
+CMD ["catalina.sh", "run"]
