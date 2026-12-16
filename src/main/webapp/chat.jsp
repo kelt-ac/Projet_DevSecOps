@@ -164,7 +164,7 @@
     const userId = ${sessionScope.user.id};
     const contactId = ${contact.id};
 
-    const socket = new WebSocket("ws://" + window.location.host + "${pageContext.request.contextPath}/ws/" + userId);
+    const socket = new WebSocket("wss://" + window.location.host + "${pageContext.request.contextPath}/ws/" + userId);
 
     socket.onmessage = function (event) {
 
